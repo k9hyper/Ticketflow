@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TicketFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__copy">
+        <h1>TicketFlow</h1>
+        <div class="hero__actions">
+          <button class="button button--ghost" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+          <button class="button button--ghost hidden" id="logout-button" type="button">Logga ut</button>
+        </div>
+      </div>
+
+      <aside class="hero__panel hidden" id="overview-panel">
+        <p class="panel__label">Systemöversikt</p>
+        <div class="session-card">
+          <span>Aktiv session</span>
+          <strong id="session-name">Inte inloggad</strong>
+          <p id="session-role">Logga in som user eller admin för att fortsätta.</p>
+        </div>
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <span>Totalt</span>
+            <strong id="metric-total">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>Öppna</span>
+            <strong id="metric-open">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>Pågår</span>
+            <strong id="metric-progress">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>Lösta</span>
+            <strong id="metric-resolved">0</strong>
+          </article>
+        </div>
+      </aside>
+    </header>
+
+    <main class="stack">
+      <section class="panel auth-panel" id="login-panel">
+        <div class="section-heading">
+          <h2>Logga in</h2>
+        </div>
+
+        <form id="login-form" class="login-form login-form--compact">
+          <label>
+            E-post
+            <input name="email" type="email" placeholder="namn@skola.se" required>
+          </label>
+          <label>
+            Lösenord
+            <input name="password" type="password" placeholder="Skriv lösenord" required>
+          </label>
+          <button class="button button--primary" type="submit">Logga in</button>
+          <p id="login-message" class="inline-message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="view hidden" id="user-view">
+        <div class="layout layout--single">
+          <section class="panel">
+            <div class="section-heading">
+              <p class="eyebrow">Användare</p>
+              <h2>Skapa ny ticket</h2>
+              <p class="section-lead">
+                Du är inloggad och kan skapa supportärenden. När en admin markerar en ticket som löst skickas ett mejl till dig.
+              </p>
+            </div>
+
+            <div class="profile-card">
+              <p class="profile-card__label">Inloggad som</p>
+              <strong id="user-profile-name">-</strong>
+              <span id="user-profile-email">-</span>
+              <p class="profile-card__hint" id="user-resolved-hint"></p>
+            </div>
+
+            <form id="ticket-form" class="ticket-form">
+              <label>
+                Kategori
+                <select name="category" required>
+                  <option value="">Välj kategori</option>
+                  <option value="Inloggning">Inloggning</option>
+                  <option value="Nätverk">Nätverk</option>
+                  <option value="Programvara">Programvara</option>
+                  <option value="Hårdvara">Hårdvara</option>
+                  <option value="Konto">Konto</option>
+                  <option value="Övrigt">Övrigt</option>
+                </select>
+              </label>
+              <label>
+                Ämne
+                <input name="subject" type="text" placeholder="Beskriv problemet kort" required>
+              </label>
+              <label class="ticket-form__wide">
+                Beskrivning
+                <textarea name="description" rows="5" placeholder="Vad har hänt och vad behöver du hjälp med?" required></textarea>
+              </label>
+              <div class="ticket-form__actions ticket-form__wide">
+                <button class="button button--primary" type="submit">Skicka ticket</button>
+                <button class="button button--ghost" type="reset">Rensa</button>
+              </div>
+              <p id="ticket-message" class="inline-message ticket-form__wide" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section class="view hidden" id="admin-view">
+        <section class="panel">
+          <div class="section-heading">
+            <p class="eyebrow">Användare</p>
+            <h2>Skapa nytt konto</h2>
+            <p class="section-lead">
+              Lägg till nya users eller admins direkt i TicketFlow utan att ändra koden.
+            </p>
+          </div>
+
+          <form id="create-user-form" class="ticket-form admin-user-form">
+            <label>
+              Namn
+              <input name="name" type="text" placeholder="Till exempel Lisa Svensson" required>
+            </label>
+            <label>
+              E-post
+              <input name="email" type="email" placeholder="lisa@skola.se" required>
+            </label>
+            <label>
+              Lösenord
+              <input name="password" type="text" placeholder="Minst 6 tecken" required>
+            </label>
+            <label>
+              Roll
+              <select name="role" required>
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+              </select>
+            </label>
+            <div class="ticket-form__actions ticket-form__wide">
+              <button class="button button--primary" type="submit">Skapa användare</button>
+            </div>
+            <p id="create-user-message" class="inline-message ticket-form__wide" aria-live="polite"></p>
+          </form>
+
+          <div class="admin-divider"></div>
+
+          <div class="section-heading section-heading--row">
+            <div>
+              <p class="eyebrow">Adminpanel</p>
+              <h2>Hantera alla tickets</h2>
+              <p class="section-lead">
+                Ändra status, justera prioritet och skicka riktiga e-postnotiser när tickets blir lösta.
+              </p>
+            </div>
+            <div class="admin-actions">
+              <button class="button button--ghost" id="seed-demo" type="button">Ladda demoärenden</button>
+              <button class="button button--ghost" id="clear-all" type="button">Rensa alla tickets</button>
+            </div>
+          </div>
+
+          <div class="filters">
+            <label>
+              Sök
+              <input id="search" type="search" placeholder="Sök på namn, e-post, ämne eller kategori">
+            </label>
+            <label>
+              Status
+              <select id="status-filter">
+                <option value="Alla">Alla</option>
+                <option value="Oppen">Öppen</option>
+                <option value="Pagar">Pågår</option>
+                <option value="Lost">Löst</option>
+              </select>
+            </label>
+            <label>
+              Prioritet
+              <select id="priority-filter">
+                <option value="Alla">Alla</option>
+                <option value="Lag">Låg</option>
+                <option value="Medel">Medel</option>
+                <option value="Hog">Hög</option>
+                <option value="Akut">Akut</option>
+              </select>
+            </label>
+          </div>
+
+          <p id="admin-message" class="inline-message admin-message" aria-live="polite"></p>
+          <div id="admin-ticket-list" class="ticket-list" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
